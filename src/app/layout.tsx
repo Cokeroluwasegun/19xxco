@@ -9,6 +9,7 @@ import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { StickyCTA } from "@/components/layout/StickyCTA";
+import { TawkChat } from "@/components/layout/TawkChat";
 import { SceneCanvas } from "@/components/three/SceneCanvas";
 import { site } from "@/lib/brand";
 import { services } from "@/lib/content";
@@ -129,6 +130,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </SmoothScrollProvider>
 
         <Analytics />
+        <TawkChat />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }}

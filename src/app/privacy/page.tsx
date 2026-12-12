@@ -40,8 +40,11 @@ export default function PrivacyPage() {
             <h2 className="h3 text-ink">Where it goes</h2>
             <p className="mt-3">
               Form submissions are stored in a private Google Sheet so the team
-              can respond. Analytics is cookie-free and aggregate. If this
-              changes, this page changes first.
+              can respond. The live chat widget is provided by Tawk.to, which
+              stores the conversation and sets its own cookies so the chat keeps
+              working across pages; we only keep the transcript to answer you.
+              Analytics is cookie-free and aggregate. If this changes, this page
+              changes first.
             </p>
           </section>
 

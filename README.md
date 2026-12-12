@@ -50,6 +50,8 @@ Node 20+ is recommended.
 | `GOOGLE_SHEETS_WEBHOOK_URL` | for delivery | Apps Script web app URL that appends a row to the leads sheet |
 | `GOOGLE_SHEETS_WEBHOOK_SECRET` | no | Shared secret sent with each lead; the script can reject mismatches |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | no | Enables Plausible analytics for that domain. Empty = analytics disabled |
+| `NEXT_PUBLIC_TAWK_PROPERTY_ID` | no | Tawk.to property ID. Empty = chat widget disabled |
+| `NEXT_PUBLIC_TAWK_WIDGET_ID` | no | Tawk.to widget ID (usually `default`). Defaults to `default` |
 
 `.env.example` documents all of them. Never commit `.env.local`.
 
@@ -232,6 +234,33 @@ Plausible is loaded only when `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set. Events:
 
 ---
 
+## Live chat (Tawk.to)
+
+The chat bubble is the Tawk.to widget, mounted by
+`src/components/layout/TawkChat.tsx`. It is disabled unless both
+`NEXT_PUBLIC_TAWK_PROPERTY_ID` and `NEXT_PUBLIC_TAWK_WIDGET_ID` are set, so
+local work and preview deploys stay quiet.
+
+1. Create a property at <https://dashboard.tawk.to>. Copy the two IDs out of
+   the embed URL: `https://embed.tawk.to/<PROPERTY_ID>/<WIDGET_ID>`.
+2. Put them in `.env.local` (and in Vercel) and restart `next dev`.
+3. The widget sits above the sticky “Book a free audit” button. If you move
+   it, adjust `api.customStyle.visibility` in `TawkChat.tsx` or the position
+   in the Tawk dashboard (Dashboard → Administration → Chat Widget →
+   Appearance).
+
+Notes:
+
+- **No phone number is exposed.** Visitors chat in the widget; replies come
+  from the Tawk inbox on desktop/mobile, with push notifications.
+- The script is injected on idle after first paint (`requestIdleCallback`,
+  3.5 s worst-case timeout, 2.5 s fallback), so it never competes with the
+  hero for bandwidth or the main thread.
+- Offline hours, welcome message, AI Assist and canned replies are configured
+  in the Tawk dashboard, not in this repo.
+
+---
+
 ## Accessibility & SEO
 
 - Semantic landmarks, one `h1` per page, ordered headings, skip link.
@@ -286,7 +315,8 @@ Accessibility/SEO ≥ 90.
    build command needed.
 3. Add the environment variables for Production (and Preview if useful):
    `NEXT_PUBLIC_BOOKING_URL`, `GOOGLE_SHEETS_WEBHOOK_URL`,
-   `GOOGLE_SHEETS_WEBHOOK_SECRET`, `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`.
+   `GOOGLE_SHEETS_WEBHOOK_SECRET`, `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`,
+   `NEXT_PUBLIC_TAWK_PROPERTY_ID`, `NEXT_PUBLIC_TAWK_WIDGET_ID`.
 4. Deploy, then **Settings → Domains → add `19xxco.com`** (and `www`),
    pointing DNS at Vercel as instructed.
 5. Confirm HTTPS, then enable **Analytics → Web Analytics** only if you are
@@ -305,6 +335,7 @@ Accessibility/SEO ≥ 90.
 | Airtable share-form URL (booking) | `NEXT_PUBLIC_BOOKING_URL` |
 | Google Sheets webhook URL | `GOOGLE_SHEETS_WEBHOOK_URL` |
 | Plausible domain | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` |
+| Tawk.to property + widget ID | `NEXT_PUBLIC_TAWK_PROPERTY_ID`, `NEXT_PUBLIC_TAWK_WIDGET_ID` |
 | Privacy policy text | `src/app/privacy/page.tsx` |
 | Terms text | `src/app/terms/page.tsx` |
 | **Hero footage + activity card** | `public/assets/video/` and `src/components/sections/HeroMotion.tsx` — footage is an illustrative Pexels clip; the activity card is sample data |
