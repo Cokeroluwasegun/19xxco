@@ -281,8 +281,10 @@ Notes:
 - `sitemap.xml` (with `lastModified` from `src/lib/seo.ts`), `robots.txt`,
   `manifest.webmanifest` and `public/llms.txt` (plain-text summary for AI
   crawlers and answer engines).
-- `www.19xxco.com` permanently redirects to `https://19xxco.com`
-  (`redirects()` in `next.config.ts`), so there is one canonical host.
+- One canonical host: `https://19xxco.com`. The apex↔www redirect lives in
+  Vercel (Project → Settings → Domains: make `19xxco.com` primary so
+  `www.19xxco.com` redirects to it). Do **not** add a host redirect in
+  `next.config.ts` — it loops with Vercel's domain redirect.
 - `lang="en-NG"`, one `h1` per page, internal links to `/services` from the
   home services section and the footer.
 - Search Console / Bing ownership checks: set

@@ -13,17 +13,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  async redirects() {
-    return [
-      {
-        // One canonical host: apex. www → https://19xxco.com
-        source: "/:path*",
-        has: [{ type: "host", value: "www.19xxco.com" }],
-        destination: "https://19xxco.com/:path*",
-        permanent: true,
-      },
-    ];
-  },
+  // Canonical host redirects are handled by Vercel's domain settings
+  // (Project → Settings → Domains). Do not add a host redirect here:
+  // combined with Vercel's own domain redirect it loops.
   async headers() {
     return [
       {
