@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { site } from "@/lib/brand";
+import { lastModified } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes: Array<{
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routes.map((route) => ({
     url: `${site.url}${route.path}`,
+    lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

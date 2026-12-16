@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -31,6 +32,12 @@ export function Services() {
               Start with the bottleneck that costs you the most. We&apos;ll tell
               you which of these actually moves the number.
             </p>
+            <Link
+              href="/services"
+              className="link-underline mt-4 inline-block text-[12px] text-foreground/75 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Explore all services →
+            </Link>
           </Reveal>
         </div>
 

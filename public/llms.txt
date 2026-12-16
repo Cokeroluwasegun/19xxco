@@ -1,0 +1,41 @@
+# 19xxco
+
+> 19xxco (Nineteenxxco Business Venture) is a digital solutions studio based in Lagos, Nigeria. We build AI automation, WhatsApp workflows, websites, custom software and mobile apps for African SMEs and founders worldwide. MVPs ship in 5–10 days.
+
+Key facts:
+- Based in Lagos, Nigeria. Async-first; works with founders across Africa, the UK, Europe and North America.
+- MVP turnaround: 5–10 days from approved scope. A conversion landing page typically takes 3–5 working days.
+- Average response time: about 4 hours.
+- Full-stack, one team: design, engineering and automation in-house.
+- You own the code, accounts and data; handover is part of the job.
+- First step: a free 30-minute automation audit, followed by a short written plan and a fixed quote for the first build.
+- NageOS, an AI-powered WhatsApp operations system for African SMEs, is in development.
+
+## Services
+
+- [AI Automation & Integration](https://19xxco.com/services#ai-automation): custom AI agents, workflow automation, WhatsApp automation, API integrations, RAG & assistants.
+- [Software Development](https://19xxco.com/services#software-development): SaaS platforms, internal tools, APIs & backends, data pipelines.
+- [Websites & Landing Pages](https://19xxco.com/services#websites-landing-pages): conversion landing pages, marketing sites & storefronts, web apps, iOS & Android.
+- [Marketing](https://19xxco.com/services#marketing): brand identity, performance ads, SEO & content, social & lifecycle.
+
+## Process
+
+1. Discovery — we map the business, users and systems.
+2. Strategy — a written plan with a measurable outcome.
+3. Design — interfaces and brand systems that are fast and memorable.
+4. Build — engineered in-house and shipped iteratively.
+5. Grow — we measure, tune and stay on as a partner.
+
+## Contact
+
+- [Book a free automation audit](https://19xxco.com/contact)
+- [LinkedIn](https://www.linkedin.com/company/nine-teenxxco-business-venture)
+
+## Pages
+
+- [Home](https://19xxco.com): services, process, proof points and founder FAQ.
+- [Services](https://19xxco.com/services): capabilities and how an engagement runs.
+- [Work](https://19xxco.com/work): first case studies coming soon; how we build.
+- [Contact](https://19xxco.com/contact): free automation audit and contact form.
+- [Privacy](https://19xxco.com/privacy)
+- [Terms](https://19xxco.com/terms)

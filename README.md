@@ -52,6 +52,8 @@ Node 20+ is recommended.
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | no | Enables Plausible analytics for that domain. Empty = analytics disabled |
 | `NEXT_PUBLIC_TAWK_PROPERTY_ID` | no | Tawk.to property ID. Empty = chat widget disabled |
 | `NEXT_PUBLIC_TAWK_WIDGET_ID` | no | Tawk.to widget ID (usually `default`). Defaults to `default` |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | no | Google Search Console HTML-tag verification value; renders the meta tag when set |
+| `NEXT_PUBLIC_BING_SITE_VERIFICATION` | no | Bing Webmaster Tools `msvalidate.01` value; renders the meta tag when set |
 
 `.env.example` documents all of them. Never commit `.env.local`.
 
@@ -268,10 +270,27 @@ Notes:
 - AA contrast (the faint token was lifted to `#857c9f` for this).
 - Reduced motion: fade-only version with no 3D and no pinned sections.
 - Metadata API: title/description, canonical, Open Graph + Twitter.
+  Per-page metadata goes through `pageMetadata()` in `src/lib/seo.ts`, which
+  also sets each page's own `og:url`/`og:title`/`og:description`.
   `src/app/opengraph-image.tsx` generates the 1200×630 card at build time
   (no binary to commit).
-- JSON-LD: `Organization` + one `Service` per offering.
-- `sitemap.xml` and `robots.txt` are generated from `src/app`.
+- Structured data (`src/lib/schema.ts`, rendered with `<JsonLd>`):
+  `WebSite`, `Organization` + `ProfessionalService` (with `OfferCatalog`),
+  one `Service` per offering, `FAQPage` on the home page, `BreadcrumbList`
+  and `ContactPage` on the subpages. Visible breadcrumbs match the markup.
+- `sitemap.xml` (with `lastModified` from `src/lib/seo.ts`), `robots.txt`,
+  `manifest.webmanifest` and `public/llms.txt` (plain-text summary for AI
+  crawlers and answer engines).
+- `www.19xxco.com` permanently redirects to `https://19xxco.com`
+  (`redirects()` in `next.config.ts`), so there is one canonical host.
+- `lang="en-NG"`, one `h1` per page, internal links to `/services` from the
+  home services section and the footer.
+- Search Console / Bing ownership checks: set
+  `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and/or
+  `NEXT_PUBLIC_BING_SITE_VERIFICATION` (see `.env.example`), or use the HTML
+  file method — the Google verification file lives at
+  `public/googlec1fe5b20ee9f19a1.html` and is served from the site root.
+  Do not delete it; Search Console re-checks it periodically.
 
 ---
 
@@ -316,7 +335,8 @@ Accessibility/SEO ≥ 90.
 3. Add the environment variables for Production (and Preview if useful):
    `NEXT_PUBLIC_BOOKING_URL`, `GOOGLE_SHEETS_WEBHOOK_URL`,
    `GOOGLE_SHEETS_WEBHOOK_SECRET`, `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`,
-   `NEXT_PUBLIC_TAWK_PROPERTY_ID`, `NEXT_PUBLIC_TAWK_WIDGET_ID`.
+   `NEXT_PUBLIC_TAWK_PROPERTY_ID`, `NEXT_PUBLIC_TAWK_WIDGET_ID`,
+   `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION`.
 4. Deploy, then **Settings → Domains → add `19xxco.com`** (and `www`),
    pointing DNS at Vercel as instructed.
 5. Confirm HTTPS, then enable **Analytics → Web Analytics** only if you are

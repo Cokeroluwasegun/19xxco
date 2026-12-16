@@ -4,6 +4,11 @@ import { SmoothLink } from "@/components/ui/SmoothLink";
 import { site } from "@/lib/brand";
 import { nav } from "@/lib/content";
 
+/** The footer links Services to its own page, not the homepage anchor. */
+const footerNav = nav.map((item) =>
+  item.label === "Services" ? { ...item, href: "/services" } : item,
+);
+
 export function Footer() {
   return (
     <footer
@@ -68,7 +73,7 @@ export function Footer() {
                 Navigate
               </p>
               <ul className="mt-4 flex flex-col gap-2.5">
-                {nav.map((item) => (
+                {footerNav.map((item) => (
                   <li key={item.href}>
                     <SmoothLink
                       href={item.href}

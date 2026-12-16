@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { site } from "@/lib/brand";
 import { buildShowcase, caseStudies } from "@/lib/content";
+import { breadcrumbSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Work",
+export const metadata: Metadata = pageMetadata({
+  title: "Work & Case Studies",
   description:
     "First case studies coming soon. In the meantime, here is the kind of system we build: workflow automation, conversion pages and the back office that keeps them running. No borrowed logos, no invented numbers.",
-  alternates: { canonical: "/work" },
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (
@@ -20,7 +24,8 @@ export default function WorkPage() {
       <section className="pb-20 pt-36">
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-7">
-            <SectionLabel>Work</SectionLabel>
+            <Breadcrumbs trail={[{ name: "Work", href: "/work" }]} />
+            <SectionLabel className="mt-5">Work</SectionLabel>
             <h1 className="display-lg mt-6 max-w-[18ch]">
               First case studies{" "}
               <span className="serif-accent text-accent">coming soon.</span>
@@ -138,6 +143,7 @@ export default function WorkPage() {
           </Reveal>
         </div>
       </section>
+      <JsonLd data={breadcrumbSchema([{ name: "Work", path: "/work" }])} />
     </main>
   );
 }

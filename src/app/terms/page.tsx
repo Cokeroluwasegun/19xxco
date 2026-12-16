@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Terms",
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Use",
   description: "The terms that apply to using the 19xxco website.",
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
     <main className="paper-section pt-36">
       <div className="container-page max-w-3xl pb-28">
-        <p className="eyebrow">Legal</p>
+        <Breadcrumbs trail={[{ name: "Terms", href: "/terms" }]} />
+        <p className="eyebrow mt-6">Legal</p>
         <h1 className="display-lg mt-6">Terms</h1>
         <p className="mt-4 text-[11px] uppercase tracking-[0.18em] text-faint">
           Placeholder — review before launch
@@ -65,6 +71,7 @@ export default function TermsPage() {
           ← Back to home
         </Link>
       </div>
+      <JsonLd data={breadcrumbSchema([{ name: "Terms", path: "/terms" }])} />
     </main>
   );
 }

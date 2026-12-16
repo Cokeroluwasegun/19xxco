@@ -77,6 +77,7 @@ export const problem = {
 export const services = [
   {
     index: "01",
+    slug: "ai-automation",
     title: "AI Automation & Integration",
     summary:
       "Agents and workflows that answer, qualify, follow up and keep your systems in sync.",
@@ -90,6 +91,7 @@ export const services = [
   },
   {
     index: "02",
+    slug: "software-development",
     title: "Software Development",
     summary:
       "The platforms and backends behind the business — built to be owned, not rented.",
@@ -102,6 +104,7 @@ export const services = [
   },
   {
     index: "03",
+    slug: "websites-landing-pages",
     title: "Websites & Landing Pages",
     summary:
       "Pages built to convert, not just to look good: one clear action, fast load, tracked from day one.",
@@ -114,6 +117,7 @@ export const services = [
   },
   {
     index: "04",
+    slug: "marketing",
     title: "Marketing",
     summary:
       "Positioning, traffic and content that compound — measured against revenue.",

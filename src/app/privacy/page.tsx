@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Privacy",
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy",
   description: "How 19xxco handles the information you send us.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
     <main className="paper-section pt-36">
       <div className="container-page max-w-3xl pb-28">
-        <p className="eyebrow">Legal</p>
+        <Breadcrumbs
+          trail={[{ name: "Privacy", href: "/privacy" }]}
+        />
+        <p className="eyebrow mt-6">Legal</p>
         <h1 className="display-lg mt-6">Privacy</h1>
         <p className="mt-4 text-[11px] uppercase tracking-[0.18em] text-faint">
           Placeholder — review before launch
@@ -69,6 +77,7 @@ export default function PrivacyPage() {
           ← Back to home
         </Link>
       </div>
+      <JsonLd data={breadcrumbSchema([{ name: "Privacy", path: "/privacy" }])} />
     </main>
   );
 }

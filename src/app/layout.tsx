@@ -11,8 +11,9 @@ import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { StickyCTA } from "@/components/layout/StickyCTA";
 import { TawkChat } from "@/components/layout/TawkChat";
 import { SceneCanvas } from "@/components/three/SceneCanvas";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/brand";
-import { services } from "@/lib/content";
+import { siteGraph } from "@/lib/schema";
 
 import "./globals.css";
 
@@ -42,26 +43,60 @@ const mono = Geist_Mono({
   display: "swap",
 });
 
+const googleVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
+
+const homeDescription =
+  "Lagos studio building AI automation, WhatsApp agents, websites, apps and custom software for African SMEs. MVPs ship in 5–10 days.";
+
 export const metadata: Metadata = {
   title: {
-    default: "19xxco — AI automation, software & apps for growing businesses",
+    default: "19xxco — AI Automation & Software Studio in Lagos",
     template: "%s — 19xxco",
   },
-  description: site.description,
+  description: homeDescription,
   metadataBase: new URL(site.url),
   applicationName: site.legalName,
+  authors: [{ name: site.legalName, url: site.url }],
+  creator: site.legalName,
+  publisher: site.legalName,
+  category: "technology",
   keywords: [
+    "AI automation agency Lagos",
     "AI automation Nigeria",
-    "WhatsApp automation",
-    "custom software Lagos",
-    "web app development Nigeria",
-    "conversion landing pages Nigeria",
-    "website design Lagos",
+    "WhatsApp automation for business",
     "AI agents for SMEs",
+    "custom software development Lagos",
+    "web app development Nigeria",
+    "website design Lagos",
+    "conversion landing pages Nigeria",
+    "SEO services Nigeria",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  ...(googleVerification || bingVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification
+            ? { other: { "msvalidate.01": bingVerification } }
+            : {}),
+        },
+      }
+    : {}),
   openGraph: {
     title: "19xxco — We automate the busywork. You scale the business.",
-    description: site.description,
+    description: homeDescription,
     url: site.url,
     siteName: site.name,
     locale: "en_NG",
@@ -70,35 +105,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "19xxco — We automate the busywork. You scale the business.",
-    description: site.description,
+    description: homeDescription,
   },
   alternates: { canonical: "/" },
-};
-
-const organisation = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.legalName,
-  alternateName: site.name,
-  url: site.url,
-  logo: `${site.url}/assets/brand/icon-512.png`,
-  description: site.description,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Lagos",
-    addressCountry: "NG",
-  },
-  sameAs: [site.linkedin],
-  makesOffer: services.map((service) => ({
-    "@type": "Offer",
-    itemOffered: {
-      "@type": "Service",
-      name: service.title,
-      description: service.summary,
-      provider: { "@type": "Organization", name: site.legalName },
-      areaServed: ["Nigeria", "Africa", "Worldwide"],
-    },
-  })),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -108,7 +117,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // Those are not app state, so tell React not to flag them; children are
     // still fully checked, so real mismatches keep throwing.
     <html
-      lang="en"
+      lang="en-NG"
       suppressHydrationWarning
       className={`${display.variable} ${sans.variable} ${mono.variable} ${serif.variable} h-full antialiased`}
     >
@@ -131,10 +140,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <Analytics />
         <TawkChat />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }}
-        />
+        <JsonLd data={siteGraph()} />
       </body>
     </html>
   );

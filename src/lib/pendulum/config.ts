@@ -51,7 +51,8 @@ export const pendulumHero = {
     href: site.bookingUrl,
     external: site.bookingExternal,
   },
-  srPrefix: "19xxco — automation, websites, apps and growth.",
+  srPrefix:
+    "19xxco — AI automation, software, websites and apps for growing businesses.",
 } satisfies PendulumOptions & {
   cord: string;
   font: string;

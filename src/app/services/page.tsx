@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { site } from "@/lib/brand";
-import { services } from "@/lib/content";
+import { processSteps, services } from "@/lib/content";
+import { breadcrumbSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMetadata({
+  title: "AI Automation, Software & Web Development Services",
   description:
-    "AI automation and integration, custom software, web and mobile apps, and marketing — one full-stack team in Lagos.",
-  alternates: { canonical: "/services" },
-};
+    "AI automation, WhatsApp agents, custom software, websites, apps and marketing — built as one system by a full-stack Lagos team. MVPs in 5–10 days.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
@@ -20,7 +24,8 @@ export default function ServicesPage() {
       <section className="pb-20 pt-36">
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-7">
-            <SectionLabel>Services</SectionLabel>
+            <Breadcrumbs trail={[{ name: "Services", href: "/services" }]} />
+            <SectionLabel className="mt-5">Services</SectionLabel>
             <h1 className="display-lg mt-6 max-w-[20ch]">
               Automation, websites, apps and marketing —{" "}
               <span className="text-muted">built as one system.</span>
@@ -79,7 +84,10 @@ export default function ServicesPage() {
           <div className="mt-14 border-t border-line">
             {services.map((service, index) => (
               <Reveal key={service.title} delay={index * 0.04}>
-                <article className="grid gap-5 border-b border-line py-9 md:grid-cols-12 md:gap-6 md:py-12">
+                <article
+                  id={service.slug}
+                  className="grid scroll-mt-28 gap-5 border-b border-line py-9 md:grid-cols-12 md:gap-6 md:py-12"
+                >
                   <span className="font-mono text-[10px] tracking-[0.16em] text-sienna md:col-span-1 md:pt-1.5">
                     {service.index}
                   </span>
@@ -106,8 +114,31 @@ export default function ServicesPage() {
             ))}
           </div>
 
+          <div className="mt-20 border-t border-line pt-12">
+            <SectionLabel tone="light">How it runs</SectionLabel>
+            <h2 className="h2 mt-6 max-w-[16ch]">
+              Five steps from messy to{" "}
+              <span className="serif-accent text-sienna">shipped.</span>
+            </h2>
+            <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+              {processSteps.map((step) => (
+                <li key={step.index}>
+                  <p className="font-mono text-[10px] tracking-[0.16em] text-sienna">
+                    {step.index}
+                  </p>
+                  <h3 className="mt-3 font-display text-xl leading-[1.1] tracking-[-0.03em]">
+                    {step.name}
+                  </h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-muted">
+                    {step.detail}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
           <Reveal delay={0.08}>
-            <div className="mt-12 grid gap-8 bg-ink p-7 text-paper sm:p-10 lg:grid-cols-12 lg:items-center">
+            <div className="mt-20 grid gap-8 bg-ink p-7 text-paper sm:p-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
                 <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-accent">
                   Not sure where to start?
@@ -131,6 +162,9 @@ export default function ServicesPage() {
           </Reveal>
         </div>
       </section>
+      <JsonLd
+        data={breadcrumbSchema([{ name: "Services", path: "/services" }])}
+      />
     </main>
   );
 }
